@@ -68,7 +68,7 @@ deploy_conjur_master_cluster() {
       sed -e "s#{{ CONJUR_LOG_LEVEL }}#$conjur_log_level#g" |
       sed -e "s#{{ CONJUR_NAMESPACE_NAME }}#$CONJUR_NAMESPACE_NAME#g" |
       sed -e "s#{{ IMAGE_PULL_POLICY }}#$IMAGE_PULL_POLICY#g" |
-      sed -e "s#{{ NGINX_IMAGE }}#nginx#g" |
+      sed -e "s#{{ NGINX_IMAGE }}#glengj/nginx:local-conjur#g" |
       sed -e "s#{{ POSTGRES_PASSWORD }}#$postgres_password#g" |
       $cli create -f -
 

@@ -108,7 +108,7 @@ prepare_conjur_oss_cluster() {
 
   announce "Pulling and pushing Nginx image."
 
-  nginx_image=$(platform_image "nginx")
+  nginx_image=docker.io/glengj/nginx:local-conjur
   # Push nginx image to openshift repo
   pushd oss/nginx_base
     sed -i -e "s#{{ CONJUR_NAMESPACE_NAME }}#$CONJUR_NAMESPACE_NAME#g" ./proxy/ssl.conf
