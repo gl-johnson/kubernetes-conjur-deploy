@@ -56,19 +56,19 @@ deploy_conjur_master_cluster() {
     # deploy conjur & nginx pod
     conjur_image=$(platform_image "conjur")
     nginx_image=$(platform_image "nginx")
-    conjur_log_level=${CONJUR_LOG_LEVEL:-info}
+    conjur_log_level=${CONJUR_LOG_LEVEL:-debug}
     conjur_authenticators="${CONJUR_AUTHENTICATORS:-authn,authn-k8s/$AUTHENTICATOR_ID}"
     if [ "${DEV}" = "true" ]; then
       conjur_log_level=${CONJUR_LOG_LEVEL:-debug}
     fi
-    sed -e "s#{{ CONJUR_IMAGE }}#$conjur_image#g" "./oss/conjur-cluster.yaml" |
+    sed -e "s#{{ CONJUR_IMAGE }}#cyberark/conjur#g" "./oss/conjur-cluster.yaml" |
       sed -e "s#{{ CONJUR_AUTHENTICATORS }}#$conjur_authenticators#g" |
       sed -e "s#{{ CONJUR_ACCOUNT }}#$CONJUR_ACCOUNT#g" |
       sed -e "s#{{ CONJUR_DATA_KEY }}#$(openssl rand -base64 32)#g" |
       sed -e "s#{{ CONJUR_LOG_LEVEL }}#$conjur_log_level#g" |
       sed -e "s#{{ CONJUR_NAMESPACE_NAME }}#$CONJUR_NAMESPACE_NAME#g" |
       sed -e "s#{{ IMAGE_PULL_POLICY }}#$IMAGE_PULL_POLICY#g" |
-      sed -e "s#{{ NGINX_IMAGE }}#$nginx_image#g" |
+      sed -e "s#{{ NGINX_IMAGE }}#nginx#g" |
       sed -e "s#{{ POSTGRES_PASSWORD }}#$postgres_password#g" |
       $cli create -f -
 
@@ -90,7 +90,7 @@ deploy_conjur_cli() {
   announce "Deploying Conjur CLI pod."
 
   cli_app_image=$(platform_image conjur-cli true)
-  sed -e "s#{{ DOCKER_IMAGE }}#$cli_app_image#g" ./$PLATFORM/conjur-cli.yml |
+  sed -e "s#{{ DOCKER_IMAGE }}#cyberark/conjur-cli#g" ./$PLATFORM/conjur-cli.yml |
     sed -e "s#{{ IMAGE_PULL_POLICY }}#$IMAGE_PULL_POLICY#g" |
     $cli create -f -
 }
@@ -99,7 +99,7 @@ deploy_test_curl() {
   announce "Deploying Test curl pod."
 
   alpine_image=$(platform_image alpine true)
-  sed -e "s#{{ DOCKER_IMAGE }}#$alpine_image#g" ./$PLATFORM/test-curl.yml |
+  sed -e "s#{{ DOCKER_IMAGE }}#alpine#g" ./$PLATFORM/test-curl.yml |
     sed -e "s#{{ IMAGE_PULL_POLICY }}#$IMAGE_PULL_POLICY#g" |
     $cli create -f -
 }
