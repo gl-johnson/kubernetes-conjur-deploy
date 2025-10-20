@@ -113,10 +113,11 @@ prepare_conjur_oss_cluster() {
   pushd oss/nginx_base
     sed -i -e "s#{{ CONJUR_NAMESPACE_NAME }}#$CONJUR_NAMESPACE_NAME#g" ./proxy/ssl.conf
     docker build -t $nginx_image .
+    docker login
 
-    if [ "${DEV}" = "false" ]; then
-      docker push $nginx_image
-    fi
+    # if [ "${DEV}" = "false" ]; then
+    docker push $nginx_image
+    # fi
   popd
 }
 
