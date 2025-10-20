@@ -90,7 +90,7 @@ deploy_conjur_cli() {
   announce "Deploying Conjur CLI pod."
 
   cli_app_image=$(platform_image conjur-cli true)
-  sed -e "s#{{ DOCKER_IMAGE }}#cyberark/conjur-cli#g" ./$PLATFORM/conjur-cli.yml |
+  sed -e "s#{{ DOCKER_IMAGE }}#cyberark/conjur-cli:8#g" ./$PLATFORM/conjur-cli.yml |
     sed -e "s#{{ IMAGE_PULL_POLICY }}#$IMAGE_PULL_POLICY#g" |
     $cli create -f -
 }
