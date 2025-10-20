@@ -7,7 +7,7 @@ FOLLOWER_USE_VOLUMES="${FOLLOWER_USE_VOLUMES:-false}"
 MINI_ENV="${MINI_ENV:-false}"
 DEV="${DEV:-false}"
 
-if [[ "$MINI_ENV" == "true" || "$DEV" == "true" ]]; then
+if [[ "$MINI_ENV" == "true" ]]; then
   IMAGE_PULL_POLICY='Never'
 else
   IMAGE_PULL_POLICY='Always'
